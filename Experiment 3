@@ -1,0 +1,29 @@
+# Exp 3: Perform append, reverse, member search, and list length operations.
+# Write a Prolog program to perform list manipulation operations (appending two lists, reversing a list, and searching for an element).
+
+% Append two lists
+append_lists(L1, L2, Result) :-
+    append(L1, L2, Result).
+
+
+% Reverse a list
+reverse_list(List, Reversed) :-
+    reverse(List, Reversed).
+
+
+% Search an element in a list
+search_element(X, List) :-
+    member(X, List).
+
+
+% Find length of a list
+list_length(List, Length) :-
+    length(List, Length).
+
+
+Operation	          Query	                                     Output
+Append	      append_lists([1,2,3],[4,5],X).	             X = [1,2,3,4,5]
+Reverse	      reverse_list([1,2,3,4],X).	                 X = [4,3,2,1]
+Search	      search_element(3,[1,2,3,4]).	                    true
+Search	      search_element(7,[1,2,3,4]).	                    false
+Length	      list_length([1,2,3,4,5],X).	                 X = 5
