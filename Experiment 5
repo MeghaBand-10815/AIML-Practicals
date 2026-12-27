@@ -1,0 +1,37 @@
+# Exp 5: Classify students as topper, average, and fail using rule-based reasoning.
+# Create a Prolog program for Student Performance Analysis that identifies toppers, average performers, and failed students using rules.
+
+% Student Marks Database
+
+marks(megha, 95).
+marks(rahul, 75).
+marks(priya, 55).
+marks(amit, 30).
+marks(riya, 88).
+marks(rohan, 45).
+
+
+% Rules for Student Classification
+
+topper(Student) :-
+    marks(Student, Marks),
+    Marks >= 85.
+
+average(Student) :-
+    marks(Student, Marks),
+    Marks >= 50,
+    Marks < 85.
+
+fail(Student) :-
+    marks(Student, Marks),
+    Marks < 50.
+
+
+Query                                       Output
+topper(megha).	                            true
+topper(rahul).	                            false
+average(priya).	                            true
+fail(amit).	                                true
+topper(X).	                                X = megha ; X = riya
+average(X).	                                X = rahul ; X = priya
+fail(X).	                                  X = amit ; X = rohan
