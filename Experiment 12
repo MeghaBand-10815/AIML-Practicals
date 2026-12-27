@@ -1,0 +1,119 @@
+# Exp 12: Develop a simple game-playing agent using adversarial search concepts.
+# Implement the Water Jug Problem using state-space search and display the sequence of states leading to the goal.
+
+% GAME-PLAYING AGENT USING ADVERSARIAL SEARCH
+
+% Winning combinations
+winning([1,2,3]).
+winning([4,5,6]).
+winning([7,8,9]).
+winning([1,4,7]).
+winning([2,5,8]).
+winning([3,6,9]).
+winning([1,5,9]).
+winning([3,5,7]).
+
+% Check winner
+winner(Board, Player) :-
+    winning([A,B,C]),
+    nth1(A, Board, Player),
+    nth1(B, Board, Player),
+    nth1(C, Board, Player).
+
+% Generate possible moves
+move(Board, Player, NewBoard) :-
+    nth1(N, Board, empty),
+    replace(Board, N, Player, NewBoard).
+
+replace([_|T], 1, X, [X|T]).
+replace([H|T], N, X, [H|R]) :-
+    N > 1,
+    N1 is N-1,
+    replace(T, N1, X, R).
+
+switch(o, x).
+switch(x, o).
+
+% Minimax algorithm
+minimax(Board, _, 1) :-
+    winner(Board, o), !.
+
+minimax(Board, _, -1) :-
+    winner(Board, x), !.
+
+minimax(Board, _, 0) :-
+    \+ member(empty, Board), !.
+
+minimax(Board, Player, Score) :-
+    findall(S,
+        (move(Board, Player, NewBoard),
+         switch(Player, Next),
+         minimax(NewBoard, Next, S)),
+        Scores),
+    evaluate(Player, Scores, Score).
+
+evaluate(o, Scores, Score) :-
+    max_list(Scores, Score).
+
+evaluate(x, Scores, Score) :-
+    min_list(Scores, Score).
+
+% Select best move
+best_move(Board, Move) :-
+    findall(Score-N,
+        (nth1(N, Board, empty),
+         replace(Board, N, o, NewBoard),
+         minimax(NewBoard, x, Score)),
+        Results),
+    keysort(Results, Sorted),
+    reverse(Sorted, [_-Move|_]).
+
+
+% WATER JUG PROBLEM
+
+% Jug capacities: 4 litres and 3 litres
+% Goal: Obtain exactly 2 litres.
+
+goal((X,Y)) :-
+    X =:= 2;
+    Y =:= 2.
+
+% Possible operations
+next_state((X,Y), (4,Y)) :- X < 4.
+next_state((X,Y), (X,3)) :- Y < 3.
+next_state((X,Y), (0,Y)) :- X > 0.
+next_state((X,Y), (X,0)) :- Y > 0.
+
+% Pour water from 4L jug to 3L jug
+next_state((X,Y), (X1,Y1)) :-
+    X > 0, Y < 3,
+    T is min(X, 3-Y),
+    X1 is X-T,
+    Y1 is Y+T.
+
+% Pour water from 3L jug to 4L jug
+next_state((X,Y), (X1,Y1)) :-
+    Y > 0, X < 4,
+    T is min(Y, 4-X),
+    X1 is X+T,
+    Y1 is Y-T.
+
+% State-space search
+water_jug(Path) :-
+    jug_search((0,0), [(0,0)], ReversePath),
+    reverse(ReversePath, Path).
+
+jug_search(State, Visited, Visited) :-
+    goal(State).
+
+jug_search(State, Visited, Path) :-
+    next_state(State, Next),
+    \+ member(Next, Visited),
+    jug_search(Next, [Next|Visited], Path).
+
+
+Query	                                                                        Output
+best_move([o,o,empty,x,x,empty,empty,empty,empty], Move).	                    Move = 3.
+winner([o,o,o,x,x,empty,empty,empty,empty], o).	                              true.
+water_jug(Path).	                                                            Path = [(0,0),(4,0),(1,3),(1,0),(0,1),(4,1),(2,3)].
+goal((2,3)).	                                                                true.
