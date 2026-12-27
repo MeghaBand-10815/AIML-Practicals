@@ -1,0 +1,51 @@
+# Exp 4:Develop a timetable database and answer queries regarding faculty, subjects, and classrooms.
+# Develop a Visual Prolog program to represent a College Timetable Knowledge Base and answer queries about faculty, subjects, and classrooms.
+
+% Timetable Database
+
+% Faculty, Subject, Classroom, Day, Time
+
+timetable(ravi, java, room101, monday, 10).
+timetable(amit, python, room102, monday, 11).
+timetable priya, dbms, room103, tuesday, 10).
+timetable(neha, ai_ml, room104, tuesday, 11).
+timetable(ravi, python, room101, wednesday, 10).
+timetable(amit, java, room102, thursday, 11).
+
+
+% Find subjects handled by a faculty
+
+faculty_subject(Faculty, Subject) :-
+    timetable(Faculty, Subject, _, _, _).
+
+
+% Find faculty teaching a subject
+
+subject_faculty(Subject, Faculty) :-
+    timetable(Faculty, Subject, _, _, _).
+
+
+% Find classroom of a subject
+
+subject_room(Subject, Room) :-
+    timetable(_, Subject, Room, _, _).
+
+
+% Find classes in a classroom
+
+classroom_schedule(Room, Subject, Day, Time) :-
+    timetable(_, Subject, Room, Day, Time).
+
+
+% Find complete timetable of a faculty
+faculty_schedule(Faculty, Subject, Room, Day, Time) :-
+    timetable(Faculty, Subject, Room, Day, Time).
+
+    
+
+Query                                          Output
+faculty_subject(ravi, X).	                    X = java
+subject_faculty(python, X).	                  X = amit
+subject_room(dbms, X).	                      X = room103
+classroom_schedule(room101, X, Y, Z).	        X = java, Y = monday, Z = 10
+faculty_schedule(amit, X, Y, Z, T).	          X = python, Y = room102, Z = monday, T = 11
