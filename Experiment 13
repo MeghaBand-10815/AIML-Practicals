@@ -1,0 +1,111 @@
+# Exp 13: Develop a rule-based expert system for disease diagnosis using IF-THEN rules.
+# Design a program to represent the classic AI Blocks World Problem and check the validity of stacking states (on, clear, on_table).
+
+# 1. RULE-BASED EXPERT SYSTEM FOR DISEASE DIAGNOSIS
+
+def disease_diagnosis(symptoms):
+
+    if "fever" in symptoms and "cough" in symptoms:
+        return "Possible respiratory infection"
+
+    elif "fever" in symptoms and "headache" in symptoms:
+        return "Possible viral infection"
+
+    elif "sneezing" in symptoms and "runny_nose" in symptoms:
+        return "Possible common cold or allergy"
+
+    elif "stomach_pain" in symptoms and "vomiting" in symptoms:
+        return "Possible digestive problem"
+
+    else:
+        return "No matching rule found"
+
+
+print("DISEASE DIAGNOSIS SYSTEM")
+
+symptoms = ["fever", "cough"]
+
+print("Symptoms:", symptoms)
+print("Diagnosis:", disease_diagnosis(symptoms))
+
+
+# 2. BLOCKS WORLD PROBLEM
+
+def validate_blocks(blocks, on, on_table, clear):
+
+    # Check whether every block has exactly one position
+    positioned = set(on.keys()) | set(on_table)
+
+    if positioned != blocks:
+        return False
+
+    # Check for invalid stacking
+    if set(on.keys()) & on_table:
+        return False
+
+    for block, support in on.items():
+
+        if block not in blocks or support not in blocks:
+            return False
+
+        if block == support:
+            return False
+
+    # Check that no block supports multiple blocks
+    if len(set(on.values())) != len(on.values()):
+        return False
+
+    # Check for circular stacking
+    for block in blocks:
+        visited = set()
+        current = block
+
+        while current in on:
+            if current in visited:
+                return False
+
+            visited.add(current)
+            current = on[current]
+
+        if current not in on_table:
+            return False
+
+    # Calculate clear blocks
+    calculated_clear = blocks - set(on.values())
+
+    if clear != calculated_clear:
+        return False
+
+    return True
+
+
+print("\nBLOCKS WORLD PROBLEM")
+
+blocks = {"A", "B", "C"}
+
+on = {
+    "A": "B",
+    "B": "C"
+}
+
+on_table = {"C"}
+clear = {"A"}
+
+print("Blocks:", blocks)
+print("On:", on)
+print("On Table:", on_table)
+print("Clear:", clear)
+
+if validate_blocks(blocks, on, on_table, clear):
+    print("Valid stacking configuration")
+else:
+    print("Invalid stacking configuration")
+
+
+Query / Input	                                                                                                 Output
+"symptoms = [""fever"", ""cough""]"	                                                                           Possible respiratory infection
+"symptoms = [""fever"", ""headache""]"	                                                                       Possible viral infection
+"symptoms = [""sneezing"", ""runny_nose""]"	                                                                   Possible common cold or allergy
+"validate_blocks({""A"",""B"",""C""}, {""A"":""B"",""B"":""C""}, {""C""}, {""A""})"	                           True
+"validate_blocks({""A"",""B"",""C""}, {""A"":""B"",""B"":""A""}, {""C""}, {""C""})"	                           False
+
