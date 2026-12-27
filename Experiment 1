@@ -1,0 +1,30 @@
+#Exp 1: Create a simple Knowledge Base using facts, predicates, clauses, and goals (Student-Course Database).
+# Write a basic Visual Prolog program to define a simple Knowledge Base of facts (e.g., student-course enrollment or a "likes" relationship database) to understand the core structure of Domains, Predicates, Clauses, and Goals. in Prolog
+
+domains
+    student, course = symbol
+
+predicates
+    enrolled(student, course)
+    studies(student)
+
+clauses
+    enrolled("Megha", "Java").
+    enrolled("Rahul", "Python").
+    enrolled("Priya", "C").
+    enrolled("Megha", "AI_ML").
+    enrolled("Rahul", "Java").
+
+    studies(Student) :-
+        enrolled(Student, _).
+
+goal
+    enrolled("Megha", "Java").
+    
+
+    Query	                             Output
+"enrolled(""Megha"", ""Java"")."	       Yes
+"enrolled(""Rahul"", ""C"")."	           No
+"enrolled(""Priya"", ""C"")."            Yes
+"studies(""Megha"")."                    Yes
+
