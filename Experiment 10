@@ -1,0 +1,61 @@
+# Exp 10: Represent Blocks World and validate stacking configurations using predicates.
+# Build a rule-based Expert System for Fault Diagnosis (e.g., Medical symptoms or Car trouble) using standard IF-THEN production rules.
+
+% Blocks World
+
+block(a).
+block(b).
+block(c).
+
+valid_relation(on(B, S)) :-
+    block(B),
+    (S = table ; block(S)),
+    B \= S.
+
+reaches_table(B, Config, Visited) :-
+    \+ member(B, Visited),
+    member(on(B, S), Config),
+    (S = table ;
+     reaches_table(S, Config, [B|Visited])).
+
+valid_configuration(Config) :-
+    maplist(valid_relation, Config),
+    forall(member(on(B, _), Config),
+           reaches_table(B, Config, [])).
+
+
+% Car Fault Diagnosis Expert System
+
+diagnose(flat_battery) :-
+    symptom(no_cranking),
+    symptom(dim_lights).
+
+diagnose(cooling_system_problem) :-
+    symptom(engine_overheating),
+    symptom(low_coolant).
+
+diagnose(fuel_problem) :-
+    symptom(engine_not_starting),
+    symptom(fuel_empty).
+
+diagnose(unknown_problem) :-
+    \+ diagnose(flat_battery),
+    \+ diagnose(cooling_system_problem),
+    \+ diagnose(fuel_problem).
+
+% Example symptoms
+symptom(no_cranking).
+symptom(dim_lights).
+symptom(engine_overheating).
+symptom(low_coolant).
+symptom(engine_not_starting).
+symptom(fuel_empty).
+
+
+Query	                                                         Output
+valid_configuration([on(a,b),on(b,table)]).	                    true.
+valid_configuration([on(a,b),on(b,c),on(c,table)]).	            true.
+valid_configuration([on(a,b),on(b,a)]).	                        false.
+diagnose(flat_battery).	                                        true.
+diagnose(cooling_system_problem).	                              true.
+diagnose(fuel_problem).	                                        true.
