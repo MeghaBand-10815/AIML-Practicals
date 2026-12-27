@@ -1,0 +1,40 @@
+# Exp 6: Design a route recommendation system using city connections and inference rules.
+# Implement a Travel Route Recommendation System in Prolog that suggests routes between cities based on predefined facts and rules.
+
+% City Connection Database
+
+connected(raipur, nagpur).
+connected(raipur, bhopal).
+connected(nagpur, mumbai).
+connected(nagpur, pune).
+connected(bhopal, delhi).
+connected(bhopal, jaipur).
+connected(mumbai, pune).
+connected(delhi, jaipur).
+
+
+% Direct Route Rule
+
+route(X, Y) :-
+    connected(X, Y).
+
+route(X, Y) :-
+    connected(Y, X).
+
+
+% Route Recommendation Rule
+
+travel(X, Y) :-
+    route(X, Y).
+
+travel(X, Y) :-
+    route(X, Z),
+    travel(Z, Y).
+
+
+Query	                             Output
+route(raipur, nagpur).	            true
+route(raipur, delhi).	              false
+travel(raipur, nagpur).	            true
+travel(raipur, mumbai).	            true
+travel(raipur, jaipur).	            true
