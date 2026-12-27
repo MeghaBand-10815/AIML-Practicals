@@ -1,0 +1,29 @@
+# Exp 9: Implement Hill Climbing for optimization problems.
+# Implement the Hill Climbing Algorithm to find the optimum solution for a numerical optimization problem.
+
+% Objective function: f(x) = -(x-5)^2 + 25
+objective(X, Value) :-
+    Value is -((X - 5) * (X - 5)) + 25.
+
+% Hill Climbing Algorithm
+hill_climb(X, Step, BestX, BestValue) :-
+    objective(X, CurrentValue),
+    X1 is X + Step,
+    X2 is X - Step,
+    objective(X1, Value1),
+    objective(X2, Value2),
+    (Value1 > CurrentValue ->
+        hill_climb(X1, Step, BestX, BestValue)
+    ;
+        Value2 > CurrentValue ->
+            hill_climb(X2, Step, BestX, BestValue)
+    ;
+        BestX = X,
+        BestValue = CurrentValue
+    ).
+
+
+    Query	                                Output
+hill_climb(0, 1, X, Y).	                  X = 5, Y = 25.
+hill_climb(2, 1, X, Y).	                  X = 5, Y = 25.
+hill_climb(8, 1, X, Y).	                  X = 5, Y = 25.
