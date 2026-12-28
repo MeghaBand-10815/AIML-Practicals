@@ -1,0 +1,67 @@
+# Exp 24: Perform data labeling and categorization on the Iris dataset.
+# Write a program to simulate a basic data labeling and categorization task on a sample structured dataset (like the Iris dataset).
+
+# Data Labeling and Categorization using Iris Dataset
+
+from sklearn.datasets import load_iris
+import pandas as pd
+
+# Load Iris dataset
+iris = load_iris()
+
+# Create DataFrame
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+# Add species labels
+df["Species"] = [iris.target_names[i] for i in iris.target]
+
+# Categorize flowers based on petal length
+def categorize(petal_length):
+    if petal_length <= 2.0:
+        return "Small"
+    elif petal_length <= 5.0:
+        return "Medium"
+    else:
+        return "Large"
+
+df["Petal_Category"] = df["petal length (cm)"].apply(categorize)
+
+# Display labeled and categorized data
+print("Iris Dataset - Data Labeling and Categorization\n")
+print(df.head(10))
+
+# Count flowers in each species
+print("\nSpecies Distribution:")
+print(df["Species"].value_counts())
+
+# Count flowers in each petal category
+print("\nPetal Category Distribution:")
+print(df["Petal_Category"].value_counts())
+
+
+Input	                             Output
+Petal Length: 1.4 cm	             Small
+Petal Length: 3.5 cm	             Medium
+Petal Length: 5.5 cm	             Large
+
+
+SAMPLE OUTPUT--->
+
+Iris Dataset - Data Labeling and Categorization
+
+   sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm)          Species Petal_Category
+0                5.1               3.5                1.4               0.2       setosa          Small
+1                4.9               3.0                1.4               0.2       setosa          Small
+2                4.7               3.2                1.3               0.2       setosa          Small
+3                4.6               3.1                1.5               0.2       setosa          Small
+4                5.0               3.6                1.4               0.2       setosa          Small
+
+Species Distribution:
+setosa        50
+versicolor    50
+virginica     50
+
+Petal Category Distribution:
+Small     50
+Medium    54
+Large     46
