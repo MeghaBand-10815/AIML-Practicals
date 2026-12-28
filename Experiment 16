@@ -1,0 +1,33 @@
+# Exp 16: Forward and Backward Chaining.
+# Represent knowledge using a Semantic Network and infer new facts using Forward Chaining.
+
+% Semantic Network
+
+is_a(canary, bird).
+is_a(bird, animal).
+is_a(fish, animal).
+
+has_property(bird, wings).
+has_property(bird, feathers).
+has_property(fish, gills).
+
+% Forward Chaining Rules
+
+has_property(X, Property) :-
+    is_a(X, Parent),
+    has_property(Parent, Property).
+
+is_animal(X) :-
+    is_a(X, animal).
+
+is_animal(X) :-
+    is_a(X, Parent),
+    is_animal(Parent).
+
+
+Query	                                        Output
+is_a(canary, bird).                         	true.
+has_property(canary, wings).	                true.
+has_property(canary, feathers).	              true.
+is_animal(fish).	                            true.
+is_animal(canary).	                          true.
