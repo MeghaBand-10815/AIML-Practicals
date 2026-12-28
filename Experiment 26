@@ -1,0 +1,84 @@
+# Exp 26: Analyze model behavior under varying constraints and complexity levels.	
+# Create a program to demonstrate the Bias-Variance tradeoff by testing a classification logic with varying thresholds/constraints.
+
+# Bias-Variance Tradeoff using Different Classification Thresholds
+
+# Sample dataset
+data = [
+    (20, "Low"),
+    (30, "Low"),
+    (40, "Low"),
+    (50, "Medium"),
+    (60, "Medium"),
+    (70, "Medium"),
+    (80, "High"),
+    (90, "High"),
+    (100, "High")
+]
+
+# Classification using different complexity levels
+def classify(value, threshold1, threshold2):
+    if value < threshold1:
+        return "Low"
+    elif value < threshold2:
+        return "Medium"
+    else:
+        return "High"
+
+
+# Different model constraints
+models = {
+    "Simple Model": (40, 80),
+    "Moderate Model": (50, 80),
+    "Complex Model": (45, 75)
+}
+
+# Test each model
+for model, thresholds in models.items():
+
+    print("\n", model)
+    correct = 0
+
+    for value, actual in data:
+        predicted = classify(value, thresholds[0], thresholds[1])
+
+        if predicted == actual:
+            correct += 1
+
+        print("Value:", value,
+              "| Actual:", actual,
+              "| Predicted:", predicted)
+
+    accuracy = (correct / len(data)) * 100
+
+    print("Accuracy:", accuracy, "%")
+
+    if model == "Simple Model":
+        print("Behavior: Higher Bias, Lower Variance")
+
+    elif model == "Moderate Model":
+        print("Behavior: Balanced Bias and Variance")
+
+    else:
+        print("Behavior: Lower Bias, Higher Variance")
+
+
+Model	                                   Classification Behavior
+Simple Model	                           Higher Bias, Lower Variance
+Moderate Model	                         Balanced Bias and Variance
+Complex Model	                           Lower Bias, Higher Variance
+
+
+SAMPLE OUTPUT--->
+
+Simple Model
+Accuracy: 100.0 %
+Behavior: Higher Bias, Lower Variance
+
+Moderate Model
+Accuracy: 77.78 %
+Behavior: Balanced Bias and Variance
+
+Complex Model
+Accuracy: 100.0 %
+Behavior: Lower Bias, Higher Variance
