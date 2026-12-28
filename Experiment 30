@@ -1,0 +1,61 @@
+# Exp 30: Calculate Accuracy, Precision, Recall, F1-Score, and Confusion Matrix metrics.
+# Develop a simple program to calculate the accuracy of a classifier using a confusion matrix (True Positive, True Negative, False Positive, False Negative) and display the accuracy percentage.
+
+# Calculate Accuracy, Precision, Recall and F1-Score
+
+# Confusion Matrix Values
+TP = 40  # True Positive
+TN = 50  # True Negative
+FP = 5   # False Positive
+FN = 5   # False Negative
+
+# Calculate metrics
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+precision = TP / (TP + FP) if (TP + FP) != 0 else 0
+
+recall = TP / (TP + FN) if (TP + FN) != 0 else 0
+
+f1_score = (2 * precision * recall) / (precision + recall) if (precision + recall) != 0 else 0
+
+# Display Confusion Matrix
+print("Confusion Matrix:")
+print("-------------------------")
+print("True Positive :", TP)
+print("True Negative :", TN)
+print("False Positive:", FP)
+print("False Negative:", FN)
+
+# Display Performance Metrics
+print("\nClassification Performance:")
+print("Accuracy :", round(accuracy * 100, 2), "%")
+print("Precision:", round(precision * 100, 2), "%")
+print("Recall   :", round(recall * 100, 2), "%")
+print("F1-Score :", round(f1_score * 100, 2), "%")
+
+
+Metric	                            Output
+True Positive (TP)	                  40
+True Negative (TN)	                  50
+False Positive (FP)                 	5
+False Negative (FN)	                  5
+Accuracy	                            90%
+Precision	                            88.89%
+Recall	                              88.89%
+F1-Score	                            88.89%
+
+
+SAMPLE OUTPUT--->
+
+Confusion Matrix:
+-------------------------
+True Positive : 40
+True Negative : 50
+False Positive: 5
+False Negative: 5
+
+Classification Performance:
+Accuracy : 90.0 %
+Precision: 88.89 %
+Recall   : 88.89 %
+F1-Score : 88.89 %
