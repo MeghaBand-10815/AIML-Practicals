@@ -1,0 +1,75 @@
+# Exp 20: Handle uncertain reasoning using confidence values and probability weights.
+# Write a program to handle uncertain reasoning by assigning and calculating simple confidence factors or probability weights to rule-based outcomes.
+
+# Uncertain Reasoning Using Confidence Factors
+
+# Rules with confidence values
+rules = {
+    "fever": 0.8,
+    "cough": 0.7,
+    "headache": 0.6,
+    "sneezing": 0.5
+}
+
+# Function to calculate confidence
+def calculate_confidence(symptoms):
+
+    total = 0
+    count = 0
+
+    for symptom in symptoms:
+        if symptom in rules:
+            total += rules[symptom]
+            count += 1
+
+    if count == 0:
+        return 0
+
+    confidence = (total / count) * 100
+    return confidence
+
+
+# Main program
+print("UNCERTAIN REASONING SYSTEM")
+
+symptoms = input("Enter symptoms separated by commas: ").lower().split(",")
+
+symptoms = [s.strip() for s in symptoms]
+
+confidence = calculate_confidence(symptoms)
+
+print("\nConfidence Factors:")
+
+for symptom in symptoms:
+    if symptom in rules:
+        print(symptom, ":", rules[symptom])
+
+print("\nOverall Confidence:", confidence, "%")
+
+if confidence >= 70:
+    print("Outcome: High Confidence")
+elif confidence >= 40:
+    print("Outcome: Medium Confidence")
+else:
+    print("Outcome: Low Confidence")
+
+
+Input	                                                         Output
+fever, cough	                                           Confidence: 75% (High)
+fever, headache                                          Confidence: 70% (High)
+cough, sneezing	                                         Confidence: 60% (Medium)
+headache, sneezing	                                     Confidence: 55% (Medium)
+unknown	                                                 Confidence: 0% (Low)
+
+SAMPLE OUTPUT--->
+
+UNCERTAIN REASONING SYSTEM
+
+Enter symptoms separated by commas: fever, cough
+
+Confidence Factors:
+fever : 0.8
+cough : 0.7
+
+Overall Confidence: 75.0 %
+Outcome: High Confidence
