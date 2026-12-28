@@ -1,0 +1,75 @@
+# Exp 19: Implement the Burglary-Alarm Bayesian Network and calculate joint probabilities.
+# Implement a static structure representing a simple Bayesian Network (like the Burglary-Alarm problem) to compute joint probabilities.
+
+# Burglary-Alarm Bayesian Network
+
+# Prior probabilities
+P_B = 0.001
+P_not_B = 0.999
+
+P_E = 0.002
+P_not_E = 0.998
+
+# Conditional probabilities of Alarm
+P_A = {
+    (True, True): 0.95,
+    (True, False): 0.94,
+    (False, True): 0.29,
+    (False, False): 0.001
+}
+
+# Calculate joint probability
+def joint_probability(B, E, A):
+
+    PB = P_B if B else P_not_B
+    PE = P_E if E else P_not_E
+
+    PA = P_A[(B, E)]
+
+    if not A:
+        PA = 1 - PA
+
+    return PB * PE * PA
+
+
+# Display results
+print("BURGLARY-ALARM BAYESIAN NETWORK")
+
+cases = [
+    (True, True, True),
+    (True, False, True),
+    (False, True, True),
+    (False, False, True),
+    (True, True, False)
+]
+
+for B, E, A in cases:
+    result = joint_probability(B, E, A)
+
+    print("\nBurglary:", B)
+    print("Earthquake:", E)
+    print("Alarm:", A)
+    print("Joint Probability:", result)
+
+
+Input (B, E, A)	                            Joint Probability
+(True, True, True)	                           0.0000019
+(True, False, True)	                           0.00093806
+(False, True, True)	                           0.00057842
+(False, False, True)	                         0.000996002
+(True, True, False)	                           0.0000001
+
+
+SAMPLE OUTPUT--->
+
+BURGLARY-ALARM BAYESIAN NETWORK
+
+Burglary: True
+Earthquake: True
+Alarm: True
+Joint Probability: 1.9e-06
+
+Burglary: True
+Earthquake: False
+Alarm: True
+Joint Probability: 0.00093806
