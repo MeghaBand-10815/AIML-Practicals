@@ -1,0 +1,20 @@
+# Exp 15: Resolution Problems (Theory).
+# Understand and apply the Resolution Principle and Unification to prove a theorem in First Order Logic.
+
+human(socrates).
+human(plato).
+
+mortal(X) :-
+    human(X).
+
+prove_mortal(X) :-
+    human(X),
+    mortal(X).
+
+
+Query	                                 Output
+human(socrates).	                     true.
+mortal(socrates).	                     true.
+prove_mortal(socrates).	               true.
+mortal(X).	                           X = socrates ; X = plato.
+mortal(john).	                         false.
