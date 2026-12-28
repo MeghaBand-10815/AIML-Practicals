@@ -1,0 +1,39 @@
+# Exp 25: Implement a rule-based or distance-based classifier for loan approval prediction.
+# Implement a simple distance-based or rule-based Classification Algorithm (like basic decision boundaries) for a Loan Approval system.
+
+# Loan Approval Prediction using Rule-Based Classification
+
+def predict_loan(income, credit_score, loan_amount, employment):
+
+    if (income >= 30000 and
+        credit_score >= 650 and
+        loan_amount <= income * 5 and
+        employment == "Yes"):
+
+        return "Loan Approved"
+
+    else:
+        return "Loan Rejected"
+
+
+# Taking input from user
+income = float(input("Enter Monthly Income: "))
+credit_score = int(input("Enter Credit Score: "))
+loan_amount = float(input("Enter Loan Amount: "))
+employment = input("Are you employed? (Yes/No): ").capitalize()
+
+# Validate and predict
+if income > 0 and loan_amount > 0 and 300 <= credit_score <= 900 and employment in ["Yes", "No"]:
+
+    result = predict_loan(income, credit_score, loan_amount, employment)
+
+    print("\nLoan Prediction:", result)
+
+else:
+    print("\nInvalid Input!")
+
+
+Input	                                                                            Output
+Income: 50000, Credit Score: 750, Loan Amount: 200000, Employment: Yes	          Loan Approved
+Income: 20000, Credit Score: 600, Loan Amount: 150000, Employment: No	            Loan Rejected
+Income: 40000, Credit Score: 700, Loan Amount: 100000, Employment: Yes	          Loan Approved
