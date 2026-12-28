@@ -1,0 +1,80 @@
+# Exp 18: Apply Bayesian reasoning to diagnostic decision-making.
+# Create a Legal Eligibility Checker that determines voting, driving, or employment eligibility using rule-based reasoning.
+
+% BAYESIAN REASONING FOR DIAGNOSTIC DECISION-MAKING
+
+% Prior probabilities
+prior(disease, 0.01).
+prior(no_disease, 0.99).
+
+% Conditional probabilities
+conditional(positive, disease, 0.95).
+conditional(positive, no_disease, 0.05).
+
+conditional(negative, disease, 0.05).
+conditional(negative, no_disease, 0.95).
+
+% Bayesian diagnosis
+diagnosis(TestResult) :-
+    prior(disease, PD),
+    prior(no_disease, PND),
+    conditional(TestResult, disease, CD),
+    conditional(TestResult, no_disease, CND),
+
+    Numerator is CD * PD,
+    Denominator is Numerator + CND * PND,
+    Posterior is Numerator / Denominator,
+
+    write('Posterior Probability of Disease: '),
+    write(Posterior).
+
+
+% LEGAL ELIGIBILITY CHECKER
+
+age(megha, 19).
+age(rahul, 16).
+age(priya, 22).
+age(amit, 17).
+
+% Voting eligibility
+voting_eligible(Person) :-
+    age(Person, Age),
+    Age >= 18.
+
+% Driving eligibility
+driving_eligible(Person) :-
+    age(Person, Age),
+    Age >= 18.
+
+% Employment eligibility
+employment_eligible(Person) :-
+    age(Person, Age),
+    Age >= 18.
+
+% Check eligibility
+eligibility(Person) :-
+    (voting_eligible(Person) ->
+        write('Voting: Eligible')
+    ;
+        write('Voting: Not Eligible')),
+    nl,
+
+    (driving_eligible(Person) ->
+        write('Driving: Eligible')
+    ;
+        write('Driving: Not Eligible')),
+    nl,
+
+    (employment_eligible(Person) ->
+        write('Employment: Eligible')
+    ;
+        write('Employment: Not Eligible')).
+
+
+Query	                                                  Output
+diagnosis(positive).	                                  Posterior Probability: 0.16101694915254236
+diagnosis(negative).	                                  Posterior Probability: 0.0005302226935312833
+voting_eligible(megha).	                                true.
+driving_eligible(rahul).	                              false.
+employment_eligible(priya).	                            true.
+eligibility(amit).	                                    Voting: Not Eligible; Driving: Not Eligible; Employment: Not Eligible.
