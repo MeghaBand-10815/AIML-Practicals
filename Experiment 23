@@ -1,0 +1,83 @@
+# Exp 23: Predict examination outcomes using attendance and internal assessment data.
+# Create a Bayesian reasoning program for Student Exam Performance Prediction using attendance and internal assessment scores.
+
+# Student Exam Performance Prediction using Naive Bayes
+
+data = [
+    ("High", "High", "Pass"),
+    ("High", "High", "Pass"),
+    ("High", "High", "Pass"),
+    ("High", "High", "Pass"),
+    ("High", "Medium", "Pass"),
+    ("High", "Medium", "Pass"),
+    ("Low", "High", "Pass"),
+    ("High", "Low", "Fail"),
+    ("Low", "Medium", "Fail"),
+    ("Low", "Medium", "Fail"),
+    ("Low", "Low", "Fail"),
+    ("Low", "Low", "Fail")
+]
+
+outcomes = ["Pass", "Fail"]
+
+def predict_performance(attendance, marks):
+
+    total = len(data)
+    probabilities = {}
+
+    for outcome in outcomes:
+
+        records = [row for row in data if row[2] == outcome]
+        count = len(records)
+
+        # Prior probability
+        prior = count / total
+
+        # Conditional probabilities with Laplace smoothing
+        attendance_count = sum(1 for row in records if row[0] == attendance)
+        marks_count = sum(1 for row in records if row[1] == marks)
+
+        p_attendance = (attendance_count + 1) / (count + 2)
+        p_marks = (marks_count + 1) / (count + 3)
+
+        probabilities[outcome] = prior * p_attendance * p_marks
+
+    # Normalize probabilities
+    total_probability = sum(probabilities.values())
+
+    print("\nPrediction Probabilities:")
+
+    for outcome in outcomes:
+        probabilities[outcome] /= total_probability
+        print(outcome, ":", round(probabilities[outcome] * 100, 2), "%")
+
+    prediction = max(probabilities, key=probabilities.get)
+
+    print("\nPredicted Exam Outcome:", prediction)
+
+
+# Taking student details
+attendance = float(input("Enter Attendance Percentage: "))
+marks = float(input("Enter Internal Assessment Marks (out of 30): "))
+
+if 0 <= attendance <= 100 and 0 <= marks <= 30:
+
+    attendance_level = "High" if attendance >= 75 else "Low"
+
+    if marks >= 20:
+        marks_level = "High"
+    elif marks >= 12:
+        marks_level = "Medium"
+    else:
+        marks_level = "Low"
+
+    predict_performance(attendance_level, marks_level)
+
+else:
+    print("Invalid Input!")
+
+
+Input	                                               Output
+Attendance: 90%, Marks: 25	                         Predicted Exam Outcome: Pass
+Attendance: 60%, Marks: 8	                           Predicted Exam Outcome: Fail
+Attendance: 85%, Marks: 16	                         Predicted Exam Outcome: Pass
