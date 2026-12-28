@@ -1,0 +1,71 @@
+# Exp 22: Predict weather conditions using probabilistic reasoning based on observations.
+# Implement a probabilistic model to predict Weather Conditions based on humidity and temperature observations.
+
+# Weather Prediction using Naive Bayes
+
+data = [
+    ("High", "Hot", "Sunny"),
+    ("High", "Mild", "Sunny"),
+    ("Normal", "Hot", "Cloudy"),
+    ("Normal", "Mild", "Cloudy"),
+    ("High", "Cool", "Rainy"),
+    ("Normal", "Cool", "Rainy"),
+    ("High", "Hot", "Sunny"),
+    ("Normal", "Mild", "Cloudy"),
+    ("High", "Cool", "Rainy"),
+    ("Normal", "Hot", "Sunny"),
+    ("High", "Mild", "Cloudy"),
+    ("Normal", "Cool", "Rainy")
+]
+
+weather_conditions = ["Sunny", "Cloudy", "Rainy"]
+
+def predict_weather(humidity, temperature):
+
+    total = len(data)
+    probabilities = {}
+
+    for weather in weather_conditions:
+
+        weather_data = [row for row in data if row[2] == weather]
+        count = len(weather_data)
+
+        # Prior probability
+        prior = count / total
+
+        # Conditional probabilities with Laplace smoothing
+        humidity_count = sum(1 for row in weather_data if row[0] == humidity)
+        temperature_count = sum(1 for row in weather_data if row[1] == temperature)
+
+        p_humidity = (humidity_count + 1) / (count + 2)
+        p_temperature = (temperature_count + 1) / (count + 3)
+
+        # Posterior probability score
+        probabilities[weather] = prior * p_humidity * p_temperature
+
+    total_probability = sum(probabilities.values())
+
+    print("\nWeather Probabilities:")
+
+    for weather, probability in probabilities.items():
+        probabilities[weather] = probability / total_probability
+        print(weather, ":", round(probabilities[weather] * 100, 2), "%")
+
+    prediction = max(probabilities, key=probabilities.get)
+
+    print("\nPredicted Weather:", prediction)
+
+
+humidity = input("Enter Humidity (High/Normal): ").capitalize()
+temperature = input("Enter Temperature (Hot/Mild/Cool): ").capitalize()
+
+if humidity in ["High", "Normal"] and temperature in ["Hot", "Mild", "Cool"]:
+    predict_weather(humidity, temperature)
+else:
+    print("Invalid Input!")
+
+
+Input	                                                           Output
+Humidity: High, Temperature: Hot	                               Predicted Weather: Sunny
+Humidity: Normal, Temperature: Cool	                             Predicted Weather: Rainy
+Humidity: Normal, Temperature: Mild	                             Predicted Weather: Cloudy
