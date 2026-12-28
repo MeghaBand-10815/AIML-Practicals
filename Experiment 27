@@ -1,0 +1,65 @@
+# Exp 27: Apply Min-Max Scaling and standardization techniques to numerical data.
+# Create a program to normalize numerical data using Min-Max Scaling.
+
+# Min-Max Scaling and Standardization
+
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+# Sample numerical dataset
+data = np.array([
+    [10, 100],
+    [20, 200],
+    [30, 300],
+    [40, 400],
+    [50, 500]
+])
+
+print("Original Data:\n")
+print(data)
+
+# Min-Max Scaling
+minmax = MinMaxScaler()
+normalized_data = minmax.fit_transform(data)
+
+print("\nMin-Max Scaled Data:\n")
+print(np.round(normalized_data, 2))
+
+# Standardization
+standard = StandardScaler()
+standardized_data = standard.fit_transform(data)
+
+print("\nStandardized Data:\n")
+print(np.round(standardized_data, 2))
+
+
+Technique	                                         Output Range / Behavior
+Min-Max Scaling	                                   Values scaled between 0 and 1
+Standardization	                                   Mean becomes 0 and standard deviation becomes 1
+
+
+SAMPLE OUTPUT--->
+
+Original Data:
+
+[[ 10 100]
+ [ 20 200]
+ [ 30 300]
+ [ 40 400]
+ [ 50 500]]
+
+Min-Max Scaled Data:
+
+[[0.   0.  ]
+ [0.25 0.25]
+ [0.5  0.5 ]
+ [0.75 0.75]
+ [1.   1.  ]]
+
+Standardized Data:
+
+[[-1.41 -1.41]
+ [-0.71 -0.71]
+ [ 0.    0.  ]
+ [ 0.71  0.71]
+ [ 1.41  1.41]]
