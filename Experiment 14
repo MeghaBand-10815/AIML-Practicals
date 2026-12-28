@@ -1,0 +1,74 @@
+# Exp 14: Recommend elective courses based on student interests and skills.
+# Design a University Course Advisory Expert System that recommends elective courses based on student interests.
+
+# University Course Advisory Expert System
+
+def recommend_courses(interests, skills):
+
+    recommendations = []
+
+    # AI and Machine Learning
+    if "artificial intelligence" in interests or "python" in skills:
+        recommendations.append("Artificial Intelligence")
+
+    # Data Science
+    if "data analysis" in interests or "statistics" in skills:
+        recommendations.append("Data Science")
+
+    # Web Development
+    if "web development" in interests or "html" in skills:
+        recommendations.append("Full Stack Development")
+
+    # Cyber Security
+    if "networking" in interests or "security" in skills:
+        recommendations.append("Cyber Security")
+
+    # Cloud Computing
+    if "cloud" in interests or "linux" in skills:
+        recommendations.append("Cloud Computing")
+
+    if not recommendations:
+        print("No suitable elective course found.")
+    else:
+        print("\nRecommended Elective Courses:")
+        for course in recommendations:
+            print("-", course)
+
+
+print("UNIVERSITY COURSE ADVISORY SYSTEM")
+
+interests = input("Enter your interests (comma separated): ").lower().split(",")
+
+skills = input("Enter your skills (comma separated): ").lower().split(",")
+
+interests = [i.strip() for i in interests]
+skills = [s.strip() for s in skills]
+
+recommend_courses(interests, skills)
+
+
+Input                                                        Output
+"Interests: artificial intelligence 
+ Skills: python"	                                           Artificial Intelligence
+ 
+"Interests: data analysis 
+ Skills: statistics"	                                       Data Science
+ 
+"Interests: web development 
+ Skills: html"	                                             Full Stack Development
+ 
+"Interests: networking 
+ Skills: security"	                                         Cyber Security
+ 
+"Interests: cloud 
+ Skills: linux"	                                             Cloud Computing
+
+ SAMPLE OUTPUT--->
+ UNIVERSITY COURSE ADVISORY SYSTEM
+
+Enter your interests (comma separated): artificial intelligence, cloud
+Enter your skills (comma separated): python, linux
+
+Recommended Elective Courses:
+- Artificial Intelligence
+- Cloud Computing
