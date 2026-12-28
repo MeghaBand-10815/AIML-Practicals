@@ -1,0 +1,66 @@
+# Exp 28: Generate Bar Charts, Pie Charts, Histograms, and interpret results.
+# Generate Bar Chart, Pie Chart, and Histogram for an AI dataset to analyze feature distribution and interpret the results for machine learning applications.
+
+# Data Visualization for AI Dataset
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample AI dataset
+data = {
+    "Algorithm": ["Decision Tree", "Random Forest", "SVM",
+                  "KNN", "Naive Bayes", "Neural Network"],
+    "Accuracy": [85, 92, 88, 82, 80, 95],
+    "Students": [20, 30, 15, 10, 10, 15]
+}
+
+df = pd.DataFrame(data)
+
+# 1. Bar Chart - Algorithm Accuracy
+plt.figure(figsize=(8, 5))
+plt.bar(df["Algorithm"], df["Accuracy"])
+plt.title("AI Algorithm Accuracy Comparison")
+plt.xlabel("Algorithms")
+plt.ylabel("Accuracy (%)")
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.show()
+
+# 2. Pie Chart - Algorithm Usage
+plt.figure(figsize=(7, 5))
+plt.pie(df["Students"], labels=df["Algorithm"],
+        autopct="%1.1f%%", startangle=90)
+plt.title("AI Algorithm Usage Distribution")
+plt.show()
+
+# 3. Histogram - Accuracy Distribution
+plt.figure(figsize=(8, 5))
+plt.hist(df["Accuracy"], bins=5, edgecolor="black")
+plt.title("Distribution of Algorithm Accuracy")
+plt.xlabel("Accuracy (%)")
+plt.ylabel("Frequency")
+plt.show()
+
+# Display dataset
+print("\nAI Dataset:")
+print(df)
+
+# Interpretation
+print("\nInterpretation:")
+print("1. Bar Chart: Neural Network has the highest accuracy.")
+print("2. Pie Chart: Random Forest has the highest usage.")
+print("3. Histogram: Most algorithms have accuracy between 80% and 95%.")
+
+
+EXPECTED OUTPUT--->
+The program generates three charts:
+1. Bar Chart: Compares the accuracy of six AI algorithms.
+2. Pie Chart: Displays the percentage distribution of algorithm usage.
+3. Histogram: Shows the frequency distribution of algorithm accuracy.
+
+
+INTERPRETATION OF RESULT--->
+Chart	                                                      Observation
+Bar Chart	                                                  Neural Network has the highest accuracy (95%).
+Pie Chart	                                                  Random Forest has the highest usage (30%).
+Histogram	                                                  Most algorithms have accuracy values between 80% and 95%.
