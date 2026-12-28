@@ -1,0 +1,82 @@
+# Exp 29: Predict viral infection likelihood from patient symptoms using probabilistic/rule-based reasoning.
+# An AI-based medical diagnosis system is designed to predict whether a patient may have a viral infection based on symptoms (Fever=Yes, Cough=Yes, Fatigue=Yes, COVID Test Result=Not Available, Blood Test Report=Pending).
+
+# AI-Based Viral Infection Prediction System
+
+def diagnose(fever, cough, fatigue, covid_test, blood_test):
+
+    score = 0
+
+    # Symptom-based scoring
+    if fever == "Yes":
+        score += 1
+
+    if cough == "Yes":
+        score += 1
+
+    if fatigue == "Yes":
+        score += 1
+
+    # COVID test evaluation
+    if covid_test == "Positive":
+        score += 2
+
+    elif covid_test == "Negative":
+        score -= 1
+
+    # Blood test evaluation
+    if blood_test == "Abnormal":
+        score += 1
+
+    elif blood_test == "Normal":
+        score -= 1
+
+    # Prediction
+    if score >= 3:
+        result = "High possibility of viral infection"
+    elif score >= 1:
+        result = "Possible viral infection"
+    else:
+        result = "Low indication of viral infection"
+
+    return result
+
+
+# Patient information
+fever = "Yes"
+cough = "Yes"
+fatigue = "Yes"
+covid_test = "Not Available"
+blood_test = "Pending"
+
+# Diagnosis
+print("Patient Details")
+print("Fever:", fever)
+print("Cough:", cough)
+print("Fatigue:", fatigue)
+print("COVID Test:", covid_test)
+print("Blood Test:", blood_test)
+
+result = diagnose(
+    fever, cough, fatigue, covid_test, blood_test
+)
+
+print("\nDiagnosis Result:", result)
+
+
+
+Symptoms / Test Results	                                         Output
+Fever: Yes, Cough: Yes, Fatigue: Yes                             High possibility of viral infection
+Fever: Yes, Cough: No, Fatigue: No                               Possible viral infection
+Fever: No, Cough: No, Fatigue: No                                Low indication of viral infection
+
+SAMPLE OUTPUT--->
+
+Patient Details
+Fever: Yes
+Cough: Yes
+Fatigue: Yes
+COVID Test: Not Available
+Blood Test: Pending
+
+Diagnosis Result: High possibility of viral infection
